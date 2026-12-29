@@ -2,8 +2,8 @@ services:
   rabbitmq:
     image: rabbitmq:3.13-management
     environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_USER: ${TOY_STORE_RABBITMQ_USERNAME:-guest}
+      RABBITMQ_DEFAULT_PASS: ${TOY_STORE_RABBITMQ_PASSWORD:?Set TOY_STORE_RABBITMQ_PASSWORD in .env}
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -14,9 +14,9 @@ services:
     image: mariadb:11.4
     environment:
       MARIADB_DATABASE: toy_store
-      MARIADB_USER: appuser
-      MARIADB_PASSWORD: appuser
-      MARIADB_ROOT_PASSWORD: root
+      MARIADB_USER: ${TOY_STORE_MARIADB_USER:-appuser}
+      MARIADB_PASSWORD: ${TOY_STORE_MARIADB_PASSWORD:?Set TOY_STORE_MARIADB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${TOY_STORE_MARIADB_ROOT_PASSWORD:?Set TOY_STORE_MARIADB_ROOT_PASSWORD in .env}
     ports:
       - "3307:3306"
     volumes:
@@ -26,8 +26,8 @@ services:
     image: quay.io/keycloak/keycloak:25.0
     command: start-dev --import-realm
     environment:
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin
+      KEYCLOAK_ADMIN: ${TOY_STORE_KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${TOY_STORE_KEYCLOAK_ADMIN_PASSWORD:?Set TOY_STORE_KEYCLOAK_ADMIN_PASSWORD in .env}
     ports:
       - "8080:8080"
     volumes:
@@ -48,6 +48,10 @@ services:
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/course-realm
       SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_KEYCLOAK_ISSUER_URI: http://keycloak:8080/realms/course-realm
       SPRING_DOCKER_COMPOSE_ENABLED: "false"
+      TOY_STORE_RABBITMQ_USERNAME: ${TOY_STORE_RABBITMQ_USERNAME:-guest}
+      TOY_STORE_RABBITMQ_PASSWORD: ${TOY_STORE_RABBITMQ_PASSWORD:?Set TOY_STORE_RABBITMQ_PASSWORD in .env}
+      TOY_STORE_MARIADB_USER: ${TOY_STORE_MARIADB_USER:-appuser}
+      TOY_STORE_MARIADB_PASSWORD: ${TOY_STORE_MARIADB_PASSWORD:?Set TOY_STORE_MARIADB_PASSWORD in .env}
     depends_on:
       - rabbitmq
       - mariadb

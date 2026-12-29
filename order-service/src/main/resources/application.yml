@@ -46,8 +46,8 @@ spring:
 
   datasource:
     url: jdbc:mariadb://localhost:3307/toy_store
-    username: appuser
-    password: appuser
+    username: ${TOY_STORE_MARIADB_USER:appuser}
+    password: ${TOY_STORE_MARIADB_PASSWORD:}
     driver-class-name: org.mariadb.jdbc.Driver
 
   jpa:
